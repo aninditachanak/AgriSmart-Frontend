@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriSmart AI - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-section">
+                <h2>🌱 AgriSmart AI</h2>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item active"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+                <a href="#" class="menu-item"><i class="fa-solid fa-flask"></i> Soil Information</a>
+                <a href="#" class="menu-item"><i class="fa-solid fa-cloud-sun"></i> Weather Information</a>
+                <a href="#" class="menu-item"><i class="fa-solid fa-leaf"></i> Crop Recommendation</a>
+                <a href="#" class="menu-item"><i class="fa-solid fa-basket-shopping"></i> Fertilizer Suggestion</a>
+                <a href="#" class="menu-item"><i class="fa-solid fa-clock-rotate-left"></i> History</a>
+                <a href="#" class="menu-item"><i class="fa-solid fa-circle-info"></i> About Us</a>
+            </nav>
+
+            <div class="sidebar-card">
+                <img src="assets/plant-illustration.png" alt="Plant">
+                <h4>Grow Smart, Harvest Better</h4>
+                <p>AI-powered crop recommendation for better tomorrow.</p>
+            </div>
+        </aside>
+
+        <!-- Right Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Top Navbar -->
+            <header class="top-navbar">
+                <div class="nav-links">
+                    <a href="#" class="active">Dashboard</a>
+                    <a href="#">About</a>
+                    <a href="#">How it Works</a>
+                    <a href="#">Contact</a>
+                </div>
+                <div class="nav-right">
+                    <div class="weather-widget">
+                        <i class="fa-solid fa-cloud-sun-rain"></i>
+                        <span>Kolkata, WB <strong>28°C</strong></span>
+                    </div>
+                    <i class="fa-regular fa-bell icon-btn"></i>
+                    <div class="profile-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Body -->
+            <div class="dashboard-body">
+                
+                <div class="dashboard-header-text">
+                    <h2>AI Based Crop Recommendation</h2>
+                    <p>Get the best crop suggestions based on your soil conditions and weather.</p>
+                </div>
+
+                <!-- About Us Section -->
+                <div id="aboutSection" class="tab-content hidden-tab">
+                    <div class="input-card">
+                        <h3><i class="fa-solid fa-circle-info"></i> About AgriSmart AI</h3>
+                        <p style="color: #6c757d; line-height: 1.6; font-size: 0.95rem;">
+                            AgriSmart AI is an advanced machine learning prototype designed to empower modern farmers. By analyzing key soil parameters (Nitrogen, Phosphorus, Potassium, and pH) alongside real-time weather conditions, our system predicts the most sustainable and high-yielding crop for your land.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- How It Works Section -->
+                <div id="howItWorksSection" class="tab-content hidden-tab">
+                    <div class="input-card">
+                        <h3><i class="fa-solid fa-gear"></i> How It Works</h3>
+                        <p style="color: #6c757d; line-height: 1.6; font-size: 0.95rem; margin-bottom: 10px;">
+                            <strong>1. Data Input:</strong> Farmers provide soil mineral levels and local environmental conditions.
+                        </p>
+                        <p style="color: #6c757d; line-height: 1.6; font-size: 0.95rem; margin-bottom: 10px;">
+                            <strong>2. AI Analysis:</strong> Predictive models process the inputs against historical crop cultivation datasets.
+                        </p>
+                        <p style="color: #6c757d; line-height: 1.6; font-size: 0.95rem;">
+                            <strong>3. Recommendations:</strong> Instantly generates optimal crop types and tailored fertilizer distributions.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Contact Section -->
+                <div id="contactSection" class="tab-content hidden-tab">
+                    <div class="input-card">
+                        <h3><i class="fa-solid fa-envelope"></i> Contact Us</h3>
+                        <p style="color: #6c757d; line-height: 1.6; font-size: 0.95rem;">
+                            Have questions or want to collaborate? Reach out to the AgriSmart AI developer team at <a href="mailto:support@agrismart.ai" style="color: #1b5e20; font-weight: 600;">support@agrismart.ai</a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- History Section -->
+                <div id="historySection" class="tab-content hidden-tab">
+                    <div class="input-card">
+                        <h3><i class="fa-solid fa-clock-rotate-left"></i> Prediction History</h3>
+                        <p style="color: #6c757d; line-height: 1.6; font-size: 0.95rem;">
+                            No past predictions found. Submit the soil form to log your data analytics here.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Input Form Section -->
+                <form id="cropForm" class="tab-content">
+                    <div class="inputs-row-grid">
+                        
+                        <!-- Soil Information Card (With Validation Bounds) -->
+                        <div class="input-card">
+                            <h3><i class="fa-solid fa-seedling"></i> Soil Information</h3>
+                            <div class="input-field-group">
+                                <label>Nitrogen (N)</label>
+                                <div class="input-container-box">
+                                    <input type="number" id="nitrogen" min="0" max="300" required placeholder="60">
+                                    <span class="unit-tag">kg/ha</span>
+                                </div>
+                            </div>
+                            <div class="input-field-group">
+                                <label>Phosphorus (P)</label>
+                                <div class="input-container-box">
+                                    <input type="number" id="phosphorus" min="0" max="200" required placeholder="45">
+                                    <span class="unit-tag">kg/ha</span>
+                                </div>
+                            </div>
+                            <div class="input-field-group">
+                                <label>Potassium (K)</label>
+                                <div class="input-container-box">
+                                    <input type="number" id="potassium" min="0" max="300" required placeholder="40">
+                                    <span class="unit-tag">kg/ha</span>
+                                </div>
+                            </div>
+                            <div class="input-field-group">
+                                <label>pH Value</label>
+                                <div class="input-container-box">
+                                    <input type="number" id="ph" step="0.1" min="0" max="14" required placeholder="6.5">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Weather Information Card (With Validation Bounds) -->
+                        <div class="input-card">
+                            <h3><i class="fa-solid fa-cloud-sun"></i> Weather Information</h3>
+                            <div class="input-field-group">
+                                <label>Temperature</label>
+                                <div class="input-container-box">
+                                    <input type="number" id="temperature" min="-10" max="60" required placeholder="28">
+                                    <span class="unit-tag">°C</span>
+                                </div>
+                            </div>
+                            <div class="input-field-group">
+                                <label>Humidity</label>
+                                <div class="input-container-box">
+                                    <input type="number" id="humidity" min="0" max="100" required placeholder="65">
+                                    <span class="unit-tag">%</span>
+                                </div>
+                            </div>
+                            <div class="input-field-group">
+                                <label>Rainfall</label>
+                                <div class="input-container-box">
+                                    <input type="number" id="rainfall" min="0" max="1000" required placeholder="120">
+                                    <span class="unit-tag">mm</span>
+                                </div>
+                            </div>
+                            <div class="input-field-group">
+                                <label>Season</label>
+                                <select class="custom-select" id="season">
+                                    <option>Kharif</option>
+                                    <option>Rabi</option>
+                                    <option>Zaid</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Right Illustration Card -->
+                        <div class="image-card">
+                            <img src="assets/farm-illustration.png" alt="Farm Illustration">
+                        </div>
+
+                    </div>
+
+                    <!-- Submit Button with Spinner Container -->
+                    <div class="button-container">
+                        <button type="submit" class="primary-btn" id="submitBtn">
+                            <span id="btnText"><i class="fa-solid fa-gear"></i> Get Recommendation</span>
+                            <div id="btnSpinner" class="spinner hidden-element"></div>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Error Display Message Panel -->
+                <div id="errorPanel" class="error-panel hidden-element">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span id="errorText">Failed to connect to backend AI server. Using fallback demo interface instead.</span>
+                </div>
+
+                <!-- Result Section -->
+                <div id="resultSection" class="result-section hidden-section">
+                    <div class="result-card">
+                        <div class="result-col crop-info">
+                            <h3><i class="fa-solid fa-trophy"></i> Recommended Crop</h3>
+                            <div class="crop-display">
+                                <img src="assets/rice.jpg" alt="Rice" class="crop-img">
+                                <div class="crop-details">
+                                    <h2>Rice</h2>
+                                    <span class="match-badge">Best Match: 92%</span>
+                                    <p>Rice is highly suitable for your soil conditions and current weather.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="result-col crop-reasons">
+                            <h4>Why Rice?</h4>
+                            <ul class="reason-list">
+                                <li><i class="fa-solid fa-check"></i> Suitable pH range (6.0 - 7.0)</li>
+                                <li><i class="fa-solid fa-check"></i> Good balance of N, P, K for high yield</li>
+                                <li><i class="fa-solid fa-check"></i> Temperature and rainfall are ideal</li>
+                                <li><i class="fa-solid fa-check"></i> Perfect for Kharif season</li>
+                            </ul>
+                        </div>
+
+                        <div class="result-col fertilizer-info">
+                            <div class="fertilizer-card">
+                                <h4><i class="fa-solid fa-flask-vial"></i> Fertilizer Suggestion</h4>
+                                <div class="fert-item"><span>Urea</span> <strong>50 kg/ha</strong></div>
+                                <div class="fert-item"><span>DAP</span> <strong>40 kg/ha</strong></div>
+                                <div class="fert-item"><span>MOP</span> <strong>30 kg/ha</strong></div>
+                                <button type="button" class="secondary-btn">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Section -->
+                <footer id="dashboardFooter" class="dashboard-footer hidden-section">
+                    <div class="footer-card quick-tips-btn-container">
+                        <button type="button" class="quick-tips-badge-btn">
+                            <i class="fa-regular fa-lightbulb"></i> Quick Tips
+                        </button>
+                        <p class="tips-text-content">
+                            Ensure proper irrigation and timely weed control for better yield.
+                        </p>
+                    </div>
+                    <div class="footer-card estimated-yield">
+                        <i class="fa-solid fa-wheat-awn"></i>
+                        <div>
+                            <span>Estimated Yield</span>
+                            <h3>4.2 - 5.1 ton/ha</h3>
+                        </div>
+                    </div>
+                </footer>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
